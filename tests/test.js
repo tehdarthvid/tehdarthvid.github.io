@@ -199,7 +199,10 @@ test('double-clicking a card opens its url in a new tab', async ({ page, context
 	await page.goto('/');
 
 	const popup = page.waitForEvent('popup');
-	await page.getByRole('img', { name: card.title, exact: true }).dblclick();
+	await page
+		.locator('.card-wrap')
+		.and(page.getByRole('img', { name: card.title, exact: true }))
+		.dblclick();
 	const tab = await popup;
 	expect(tab.url()).toBe(card.url);
 	// opened with noopener, so the external site can't reach back into this tab
