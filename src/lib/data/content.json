@@ -38,8 +38,8 @@
 	],
 	"toybox": [
 		{
-			"title": "Claude",
-			"url": "https://claude.ai/",
+			"title": "Claude Code",
+			"url": "https://www.anthropic.com/claude-code",
 			"imgURL": "assets/images/claude.svg"
 		},
 		{
