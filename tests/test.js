@@ -40,7 +40,7 @@ test('has has all content', async ({ page }) => {
 	await page.goto('/');
 
 	// links
-	await expect(page.locator('text=LinkedIn')).toBeVisible();
+	await expect(page.locator('text=Letterboxd')).toBeVisible();
 	// projects
 	await expect(page.locator('text=this site')).toBeVisible();
 	// can do
