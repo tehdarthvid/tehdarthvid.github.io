@@ -55,6 +55,10 @@ Never merge `dev` back into `claude-experiments` (it would delete the Claude-onl
 7. **Verify live.** Always pass a timeout: `curl -s -m 20 https://darthvid.com` (a bare `curl` once hung for 2 minutes). Grep the footer for the deployed commit SHA, e.g. `... | grep -o "$(git rev-parse HEAD)"`, since JS-only changes don't show up in the HTML. Allow a short delay if it is not there yet.
 8. Report the commit range deployed and the result. Mention that `dev` matches `claude-experiments` except for the Claude-only files. Write the site as a clickable markdown link, `[darthvid.com](https://darthvid.com)`, so the user can open the live site in one click.
 
+## Standards files
+
+`.standards/`, `.githooks/`, `.copier-answers.yml`, `SECURITY.md`, `CONTRIBUTING.md`, the PR template and the `standards.yml` and `no-session-links.yml` workflows are public-safe and are **not** stripped: they go to `dev` in the merge, and step 4's diff will list them. They are in `pages.yml`'s `paths-ignore`, so a push that changes only them does not rebuild the site. The guard workflow and hook still need Darth's OK to reach `dev` (CLAUDE.md, "Commit attribution"): name them when asking in step 4. After the merge, `CLAUDE.md` is gone from `dev`, so the standards loader check only makes sense on `claude-experiments`; `standards.yml` doesn't run on pushes to `dev`.
+
 ## Repo settings this relies on
 
 Pages source is "GitHub Actions". The `github-pages` environment must allow `dev` and `main` as deployment branches or the deploy job is rejected. The custom domain is set in Pages settings, not via `static/CNAME`.

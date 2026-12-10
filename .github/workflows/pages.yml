@@ -17,6 +17,15 @@ on:
       # Claude-only files (they stay on claude-experiments, see CLAUDE.md)
       - '!**/CLAUDE.md'
       - '!.claude/**'
+      # Standards files (see CLAUDE.md, "How changes land here")
+      - '!.standards/**'
+      - '!.githooks/**'
+      - '!.copier-answers.yml'
+      - '!SECURITY.md'
+      - '!CONTRIBUTING.md'
+      - '!.github/pull_request_template.md'
+      - '!.github/workflows/standards.yml'
+      - '!.github/workflows/no-session-links.yml'
 
 permissions:
   contents: read
