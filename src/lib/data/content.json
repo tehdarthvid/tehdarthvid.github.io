@@ -2,7 +2,6 @@
 	"name": "darthvid",
 	"welcome_msg": "サイトへようこそ!",
 	"links": [
-		{ "title": "LinkedIn", "url": "https://www.linkedin.com/in/darthvid/" },
 		{
 			"title": "Letterboxd",
 			"url": "https://letterboxd.com/darthvid/films/"
