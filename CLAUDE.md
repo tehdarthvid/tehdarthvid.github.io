@@ -68,11 +68,12 @@ SvelteKit (Svelte 5) + `@sveltejs/adapter-static`, deployed as a static site to 
 
 ## How changes land here
 
-Onboarded to `suna-standards` v0.6.0 (see `.standards/manifest.yaml`; run `/standards:align` for drift). Shared rules load through the import line at the top. Rule `core.pr-only` allows direct commits where a project's own rules make them its normal flow, and this one does (no waiver recorded):
+On `suna-standards` v0.7.0 (see `.standards/manifest.yaml`; run `/standards:align` for drift). Shared rules load through the import line at the top. Rule `core.pr-only` allows direct commits where a project's own rules make them its normal flow, and this one does (no waiver recorded):
 
 - Work is committed and pushed straight to `claude-experiments`, the default branch; CI builds and tests it. PRs are the exception (Dependabot, tooling and standards updates, or when Darth asks).
 - A deploy is a merge commit pushed to `dev` after Darth's go-ahead for that deploy (the `deploy` skill). Never push `dev` or `main` otherwise.
 - Shared files (`.standards/rules/`, `.copier-answers.yml`, `.githooks/`, `standards.yml`, `no-session-links.yml`) are generated: change them with `copier update --trust` (pin comes from `.copier-answers.yml`) or upstream, never by hand. Dependabot ignores `standards.yml` for that reason.
+- `standards.yml` runs on pushes to every branch except those in the `skip_branches` answer (currently `dev`, written as `branches-ignore`), so pushes to `dev` are unchecked. Never list the default branch (`claude-experiments`) there.
 - The new standards files are public-safe and may reach `dev` in a deploy; `pages.yml` ignores them so they don't trigger a rebuild alone.
 - Releases: none beyond deploys.
 

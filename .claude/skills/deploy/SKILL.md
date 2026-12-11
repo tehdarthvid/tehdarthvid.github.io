@@ -57,7 +57,7 @@ Never merge `dev` back into `claude-experiments` (it would delete the Claude-onl
 
 ## Standards files
 
-`.standards/`, `.githooks/`, `.copier-answers.yml`, `SECURITY.md`, `CONTRIBUTING.md`, the PR template and the `standards.yml` and `no-session-links.yml` workflows are public-safe and are **not** stripped: they go to `dev` in the merge, and step 4's diff will list them. They are in `pages.yml`'s `paths-ignore`, so a push that changes only them does not rebuild the site. The guard workflow and hook still need Darth's OK to reach `dev` (CLAUDE.md, "Commit attribution"): name them when asking in step 4. After the merge, `CLAUDE.md` is gone from `dev`, so the standards loader check only makes sense on `claude-experiments`; `standards.yml` doesn't run on pushes to `dev`.
+`.standards/`, `.githooks/`, `.copier-answers.yml`, `SECURITY.md`, `CONTRIBUTING.md`, the PR template and the `standards.yml` and `no-session-links.yml` workflows are public-safe and are **not** stripped: they go to `dev` in the merge, and step 4's diff will list them. They are in `pages.yml`'s `paths-ignore`, so a push that changes only them does not rebuild the site. The guard workflow and hook still need Darth's OK to reach `dev` (CLAUDE.md, "Commit attribution"): name them when asking in step 4. After the merge, `CLAUDE.md` is gone from `dev`, so the standards loader check only makes sense on `claude-experiments`; `standards.yml` runs on pushes to every branch except those in the `skip_branches` answer (currently `dev`, written as `branches-ignore`), so pushes to `dev` are unchecked. Never list the default branch (`claude-experiments`) there.
 
 ## Repo settings this relies on
 
