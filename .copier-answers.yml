@@ -1,11 +1,12 @@
 # Written by Copier. Do not edit: run `copier update` instead.
-_commit: v0.6.0
-_src_path: gh:tehdarthvid/suna-standards
+# One JSON value per key (valid YAML), so the file is Prettier-clean as written.
+_commit: "v0.7.0"
+_src_path: "gh:tehdarthvid/suna-standards"
 ai_assisted: true
-confidentiality: personal
+confidentiality: "personal"
 github_ci: true
 optional_rules: []
-project_name: darthvid.com
-stacks:
-- web
-visibility: public
+project_name: "darthvid.com"
+skip_branches: ["dev"]
+stacks: ["web"]
+visibility: "public"

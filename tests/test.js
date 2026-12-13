@@ -307,7 +307,7 @@ test('dice roll gives values 1-6 and a matching total', async ({ page }) => {
 
 test('fonts are self-hosted and allowed by the CSP', async ({ page }) => {
 	// keep the test offline: YouTube players aren't what this checks
-	await page.route(/youtube\.com|ytimg\.com|googlevideo\.com/, (route) => route.abort());
+	await page.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com/, (route) => route.abort());
 	/** @type {string[]} */
 	const fontHosts = [];
 	/** @type {string[]} */
