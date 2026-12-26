@@ -68,7 +68,7 @@ SvelteKit (Svelte 5) + `@sveltejs/adapter-static`, deployed as a static site to 
 
 ## How changes land here
 
-On `suna-standards` v0.7.0 (see `.standards/manifest.yaml`; run `/standards:align` for drift). Shared rules load through the import line at the top. Rule `core.pr-only` allows direct commits where a project's own rules make them its normal flow, and this one does (no waiver recorded):
+On `suna-standards` (pinned version: `_commit` in `.copier-answers.yml`; see `.standards/manifest.yaml`; run `/standards:align` for drift). Shared rules load through the import line at the top. Rule `core.pr-only` allows direct commits where a project's own rules make them its normal flow, and this one does (no waiver recorded):
 
 - Work is committed and pushed straight to `claude-experiments`, the default branch; CI builds and tests it. PRs are the exception (Dependabot, tooling and standards updates, or when Darth asks).
 - A deploy is a PR into `dev` (a ruleset on `dev` and `master` requires a PR, no bypass, since 2026-12-17) holding a merge of `claude-experiments` without the Claude-only files, opened and merged only after Darth's go-ahead for that deploy (the `deploy` skill; the PR follows the Uzuki check above). Never push `dev` or `main` directly.
